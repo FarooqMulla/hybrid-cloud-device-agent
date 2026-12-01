@@ -1,0 +1,4 @@
+module HybridCloudDeviceAgent {
+header "HybridCloudDeviceAgent-Swift.h"
+export *
+}

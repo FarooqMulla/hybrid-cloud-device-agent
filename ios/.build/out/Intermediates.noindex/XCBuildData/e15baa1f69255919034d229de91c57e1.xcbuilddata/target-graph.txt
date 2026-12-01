@@ -1,0 +1,11 @@
+Target dependency graph (4 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'HybridCloudDeviceAgentTests-product' in project 'HybridCloudDeviceAgent'
+➜ Dependency on target 'HybridCloudDeviceAgentTests-product' in project 'HybridCloudDeviceAgent' via transitive dependency through 'HybridCloudDeviceAgentTests-test-runner'
+➜ Explicit dependency on target 'HybridCloudDeviceAgent-product' in project 'HybridCloudDeviceAgent'
+➜ Explicit dependency on target 'HybridCloudDeviceAgent' in project 'HybridCloudDeviceAgent'
+Target 'HybridCloudDeviceAgent-product' in project 'HybridCloudDeviceAgent'
+➜ Explicit dependency on target 'HybridCloudDeviceAgent' in project 'HybridCloudDeviceAgent'
+Target 'HybridCloudDeviceAgentTests-product' in project 'HybridCloudDeviceAgent'
+➜ Explicit dependency on target 'HybridCloudDeviceAgent' in project 'HybridCloudDeviceAgent'
+Target 'HybridCloudDeviceAgent' in project 'HybridCloudDeviceAgent' (no dependencies)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.mobileagents.hybridagent.HybridCloudDeviceAgentTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T18:45:13.249Z" hostname="Farooqs-MS-MacBook-Pro.local" time="0.047">
+  <properties/>
+  <testcase name="deduplicatesAndBuffersOfflineObservations()" classname="dev.mobileagents.hybridagent.HybridCloudDeviceAgentTest" time="0.021"/>
+  <testcase name="executesHybridSessionWithSanitizationAndApproval()" classname="dev.mobileagents.hybridagent.HybridCloudDeviceAgentTest" time="0.018"/>
+  <testcase name="sseResumptionSpeculativePrefetchAndNonceVerification()" classname="dev.mobileagents.hybridagent.HybridCloudDeviceAgentTest" time="0.006"/>
+  <testcase name="blocksDestructiveToolCallOnRejection()" classname="dev.mobileagents.hybridagent.HybridCloudDeviceAgentTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
