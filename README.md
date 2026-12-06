@@ -1,7 +1,13 @@
 # Hybrid Cloud Planner + On-Device Tool Executor (`hybrid-cloud-device-agent`)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg) ![Kotlin 2.0](https://img.shields.io/badge/Kotlin-2.0-purple.svg) ![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android-lightgrey.svg)
+
 > **Hybrid Cloud-to-Device Mobile AI Agent Runtime for iOS (Swift 6) & Android (Kotlin):**  
-> A production-grade, cross-platform reference implementation where a frontier Cloud LLM performs deep multi-step planning over resumable SSE while the iOS/Android device acts as a secure, capability-scoped **Remote Tool Executor** with speculative local prefetching, cryptographic nonce verification, risk-tiered human approval gates, outbound PII/token scrubbing, and idempotent offline outbox replay.
+> A cross-platform reference implementation where a frontier Cloud LLM performs deep multi-step planning over resumable SSE while the iOS/Android device acts as a secure, capability-scoped **Remote Tool Executor** with speculative local prefetching, cryptographic nonce verification, risk-tiered human approval gates, outbound PII/token scrubbing, and idempotent offline outbox replay.
+
+> **Status: reference implementation (v0.1.0).** The core logic is plain Swift (Foundation) and plain Kotlin (JVM) with unit tests. Platform integrations such as the cloud LLM, the SSE transport and the device tool APIs are modeled as types and simulated in the tests; your app connects them to the real system APIs.
+>
+> **Free and open source:** released under the [MIT License](LICENSE), so you can use it in personal and commercial apps.
 
 ---
 
@@ -142,6 +148,8 @@ sequenceDiagram
 ```text
 hybrid-cloud-device-agent/
 ├── README.md
+├── Package.swift                                    # Swift Package Manager manifest (sources live in ios/)
+├── .gitignore
 ├── validate.sh                                         # Runs both iOS & Android test suites
 ├── ios/
 │   ├── Package.swift                                   # Swift 6.0 Package (iOS 17+ / macOS 14+)
@@ -159,6 +167,39 @@ hybrid-cloud-device-agent/
     │   └── HybridAdvancedTransportAndPrefetch.kt       # SSE Last-Event-ID codec, Speculative Prefetcher, Nonce/HMAC Guard
     └── src/test/kotlin/dev/mobileagents/hybridagent/
         └── HybridCloudDeviceAgentTest.kt               # Kotlin unit test suite
+```
+
+---
+
+## Installation
+
+### iOS (Swift Package Manager)
+
+In Xcode, choose **File > Add Package Dependencies** and enter `https://github.com/FarooqMulla/hybrid-cloud-device-agent.git`, or add it to `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/FarooqMulla/hybrid-cloud-device-agent.git", branch: "main")
+],
+targets: [
+    .target(name: "YourApp", dependencies: [
+        .product(name: "HybridCloudDeviceAgent", package: "hybrid-cloud-device-agent")
+    ])
+]
+```
+
+### Android (Gradle)
+
+The Kotlin module is a plain JVM library, so any Android or Kotlin project can use it. Until it is published to a Maven repository, clone this repo next to your project and include it as a composite build:
+
+```kotlin
+// settings.gradle.kts
+includeBuild("../hybrid-cloud-device-agent/android")
+
+// app/build.gradle.kts
+dependencies {
+    implementation("dev.mobileagents:hybrid-cloud-device-agent:0.1.0")
+}
 ```
 
 ---
@@ -219,4 +260,8 @@ Or run per-platform tests:
 
 ## License
 
-MIT
+This project is free and open source under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software, including in commercial apps, as long as the copyright notice and license text are kept. The software is provided "as is", without warranty of any kind.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./validate.sh` before opening a pull request so both the Swift and Kotlin test suites pass.
